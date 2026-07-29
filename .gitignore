@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Generated figures, tables, and intermediate datasets
+outputs/*
+!outputs/.gitkeep
+*.pkl
+
+# OS / editor
+.DS_Store

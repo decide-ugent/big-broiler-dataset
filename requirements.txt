@@ -1,0 +1,7 @@
+pandas
+numpy
+opencv-python
+plotly
+kaleido==0.2.1
+colorhash
+tqdm
