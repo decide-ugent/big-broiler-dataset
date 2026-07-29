@@ -5,7 +5,9 @@ boxes with fine-grained behaviour annotations across three experimental setups.
 
 <img src="visualisations/big_broiler_vis.webp" alt="Big Broiler dataset preview with tracked birds and behaviour labels" width="700" />
 
-If you use this dataset, please cite [Cardoen et al., CV4Animals 2025](#citation).
+If you use this dataset, please cite [Cardoen et al., CV4Animals 2025](#citation)
+([PDF](https://biblio.ugent.be/publication/01K47TCM11DQFAY9ECSWKKV7C6/file/01K47TEMS4W9984XERQWHDHJHF.pdf)).
+A follow-up benchmark paper is still under review.
 This code and dataset are released under the [AGPL-3.0 license](LICENSE).
 
 ## 📊 Dataset Overview
@@ -299,6 +301,10 @@ Ethogram of broiler chicken behaviors applied during dataset annotation (from th
 | 28 | Out_of_sight | The bird is partially or completely obstructed from view. |
 
 ## Citation
+
+Dataset paper (CV4Animals 2025):
+[Big Broiler: A Temporal Action Segmentation and Tracking Dataset (PDF)](https://biblio.ugent.be/publication/01K47TCM11DQFAY9ECSWKKV7C6/file/01K47TEMS4W9984XERQWHDHJHF.pdf).
+A follow-up benchmark paper is still under review.
 
 ```bibtex
 @inproceedings{01K47TCM11DQFAY9ECSWKKV7C6,
