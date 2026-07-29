@@ -3,7 +3,7 @@
 A large-scale video dataset of broiler chickens, combining tracked bounding
 boxes with fine-grained behaviour annotations across three experimental setups.
 
-<video src="visualisations/big_broiler_vid_web.mp4" autoplay loop muted playsinline width="700"></video>
+<img src="visualisations/big_broiler_vis.webp" alt="Big Broiler dataset preview with tracked birds and behaviour labels" width="700" />
 
 If you use this dataset, please cite [Cardoen et al., CV4Animals 2025](#citation).
 This code and dataset are released under the [AGPL-3.0 license](LICENSE).
@@ -23,7 +23,7 @@ This code and dataset are released under the [AGPL-3.0 license](LICENSE).
   annotators, used to measure inter-annotator agreement.
 
 
-<img src="visualisations/activity_and_area_statistics.png" alt="Activity counts and mean bbox width by age" width="500" />
+<img src="visualisations/activity_and_area_statistics.png" alt="Activity counts and mean bbox width by age" width="400" />
 
 *Above:* total activity annotations (left) and mean bounding-box width in pixels (right), both stratified by age range. Coverage grows with bird age, and mean bounding-box width tracks growth in the frame (birds get larger as they age).
 

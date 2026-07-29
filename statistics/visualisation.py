@@ -6,6 +6,18 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
+# Medium slate gray: readable on both light and dark page backgrounds when
+# PNGs keep a transparent (alpha) paper/plot background.
+_DUAL_MODE_FG = "#737373"
+_DUAL_MODE_GRID = "rgba(115, 115, 115, 0.35)"
+_DUAL_MODE_AXIS_LINE = dict(
+    showline=True,
+    linewidth=1.2,
+    linecolor=_DUAL_MODE_FG,
+    mirror=True,
+    tickcolor=_DUAL_MODE_FG,
+)
+
 
 def generate_activity_area_plots(statistics, num_bins=4, output_folder="outputs"):
     """Activity-annotation totals and mean bounding-box width, binned by broiler age."""
@@ -144,42 +156,39 @@ def generate_activity_area_plots(statistics, num_bins=4, output_folder="outputs"
             y=1.3,
             x=0.5,
             xanchor="center",
-            font=dict(size=20),
+            font=dict(size=20, color=_DUAL_MODE_FG),
             itemsizing="constant",
             itemwidth=50,
         ),
         margin=dict(l=0, r=6, t=80, b=90),
-        font=dict(family="Arial, sans-serif", size=24, color="black"),
+        font=dict(family="Arial, sans-serif", size=24, color=_DUAL_MODE_FG),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
     )
 
     for annotation in fig.layout.annotations:
-        annotation.update(font=dict(size=20, family="Arial, sans-serif"))
+        annotation.update(font=dict(size=20, family="Arial, sans-serif", color=_DUAL_MODE_FG))
 
-    fig.update_xaxes(title_font=dict(size=20, family="Arial, sans-serif"))
-    fig.update_yaxes(title_font=dict(size=20, family="Arial, sans-serif"), title_standoff=0)
-    fig.update_xaxes(tickfont=dict(size=18, family="Arial, sans-serif"))
-    fig.update_yaxes(tickfont=dict(size=18, family="Arial, sans-serif"))
+    fig.update_xaxes(title_font=dict(size=20, family="Arial, sans-serif", color=_DUAL_MODE_FG))
+    fig.update_yaxes(
+        title_font=dict(size=20, family="Arial, sans-serif", color=_DUAL_MODE_FG),
+        title_standoff=0,
+    )
+    fig.update_xaxes(tickfont=dict(size=18, family="Arial, sans-serif", color=_DUAL_MODE_FG))
+    fig.update_yaxes(tickfont=dict(size=18, family="Arial, sans-serif", color=_DUAL_MODE_FG))
     fig.update_yaxes(rangemode="tozero", row=1, col=1)
 
     fig.update_xaxes(
         showgrid=True,
         gridwidth=1,
-        gridcolor="rgba(211,211,211,0.3)",
-        showline=True,
-        linewidth=1,
-        linecolor="black",
-        mirror=True,
+        gridcolor=_DUAL_MODE_GRID,
+        **_DUAL_MODE_AXIS_LINE,
     )
     fig.update_yaxes(
         showgrid=True,
         gridwidth=1,
-        gridcolor="rgba(211,211,211,0.3)",
-        showline=True,
-        linewidth=1,
-        linecolor="black",
-        mirror=True,
+        gridcolor=_DUAL_MODE_GRID,
+        **_DUAL_MODE_AXIS_LINE,
     )
 
     fig.update_xaxes(title_text="Age Range (days)", row=1, col=1)
@@ -373,7 +382,7 @@ def generate_per_activity_plots(
     fig.update_layout(
         height=fig_height,
         width=fig_width,
-        font=dict(family="Arial, sans-serif", size=22),
+        font=dict(family="Arial, sans-serif", size=22, color=_DUAL_MODE_FG),
         margin=dict(l=0, r=5, t=80, b=50),
         showlegend=True,
         legend=dict(
@@ -382,7 +391,7 @@ def generate_per_activity_plots(
             y=1.1,
             xanchor="center",
             x=0.5,
-            font=dict(size=26),
+            font=dict(size=26, color=_DUAL_MODE_FG),
         ),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
@@ -391,17 +400,15 @@ def generate_per_activity_plots(
     _y_grid = dict(
         showgrid=True,
         gridwidth=1.5,
-        gridcolor="rgba(55, 55, 55, 0.38)",
+        gridcolor=_DUAL_MODE_GRID,
         griddash="solid",
-        showline=True,
-        linewidth=1.2,
-        linecolor="black",
-        mirror=True,
         zeroline=False,
         ticks="outside",
         ticklen=10,
         tickwidth=1.5,
-        tickcolor="black",
+        title_font=dict(color=_DUAL_MODE_FG),
+        tickfont=dict(color=_DUAL_MODE_FG),
+        **_DUAL_MODE_AXIS_LINE,
     )
     fig.update_yaxes(
         title_text="Labeled Video <br> (seconds)",
@@ -425,20 +432,31 @@ def generate_per_activity_plots(
         **_y_grid,
     )
 
-    fig.update_xaxes(title_text="Activity", tickangle=45, tickfont=dict(size=20), row=row_a, col=col_a)
-    fig.update_xaxes(title_text="Activity", tickangle=45, tickfont=dict(size=20), row=row_b, col=col_b)
+    fig.update_xaxes(
+        title_text="Activity",
+        tickangle=45,
+        tickfont=dict(size=20, color=_DUAL_MODE_FG),
+        title_font=dict(color=_DUAL_MODE_FG),
+        row=row_a,
+        col=col_a,
+    )
+    fig.update_xaxes(
+        title_text="Activity",
+        tickangle=45,
+        tickfont=dict(size=20, color=_DUAL_MODE_FG),
+        title_font=dict(color=_DUAL_MODE_FG),
+        row=row_b,
+        col=col_b,
+    )
 
     fig.update_xaxes(
         showgrid=True,
         gridwidth=1,
-        gridcolor="rgba(211,211,211,0.35)",
-        showline=True,
-        linewidth=1,
-        linecolor="black",
-        mirror=True,
+        gridcolor=_DUAL_MODE_GRID,
+        **_DUAL_MODE_AXIS_LINE,
     )
     for annotation in fig.layout.annotations:
-        annotation.update(font=dict(size=24, family="Arial, sans-serif"))
+        annotation.update(font=dict(size=24, family="Arial, sans-serif", color=_DUAL_MODE_FG))
 
     os.makedirs(output_folder, exist_ok=True)
     fig_path_png = os.path.join(output_folder, "activity_distribution.png")
