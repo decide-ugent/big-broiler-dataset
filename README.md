@@ -60,9 +60,15 @@ unzip big-broiler_v1.zip
 Override the data location with the `BIG_BROILER_DATA` environment variable or
 per-script CLI flags if you place it elsewhere.
 
-> **Coming soon:** a second download (~100 GB) of unlabelled data for unsupervised
-> pretraining, additional labelling, and related future work.
+### Unlabelled data download (optional)
 
+Four additional parts (~20 GB each, ~80 GB total) are on the same host, e.g.
+https://datasets.ilabt.imec.be/broilertracking/big-broiler-unlabelled_v1_p1.zip
+(and `_p2` … `_p4`): 223 videos × 10 min, ages 15–43 days. Filenames use
+`VIDEOID_HOUR_AGE` (e.g. `001_15_15.mp4`), where `HOUR` is the clock hour the
+recording started (the clip then runs for those 10 minutes).
+
+> **Note:** some clips may also appear in the labelled release.
 
 ### Install
 
